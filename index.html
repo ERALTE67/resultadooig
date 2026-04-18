@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Resultado de Cumplimiento de OIG 2026 – ZARCAM</title>
+<style>
+:root{
+  --bg1:#07122a; --bg2:#0b2a5b;
+  --ink:#eaf2ff; --stroke:rgba(255,255,255,.12);
+  --shadow:0 25px 55px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; color:var(--ink);
+  background:
+    radial-gradient(1200px 800px at 15% 10%, rgba(14,165,233,.35), transparent 55%),
+    radial-gradient(900px 700px at 85% 20%, rgba(96,165,250,.25), transparent 50%),
+    radial-gradient(900px 900px at 60% 95%, rgba(148,163,184,.20), transparent 55%),
+    linear-gradient(135deg, var(--bg1), var(--bg2) 45%, #e5e7eb 140%);
+  min-height:100vh; overflow-x:hidden;
+}
+.bg-shape{position:fixed; width:520px; height:520px; border-radius:32% 68% 54% 46% / 50% 36% 64% 50%;
+  background:linear-gradient(135deg, rgba(56,189,248,.18), rgba(30,64,175,.12));
+  opacity:.9; z-index:-1; animation: float 10s ease-in-out infinite;
+}
+.bg1{top:-140px; left:-160px;}
+.bg2{bottom:-180px; right:-190px; animation-delay:-3s;}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(18px,14px) rotate(8deg)}}
+
+.home{padding:44px 26px 10px}
+.hero{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+@media (max-width: 1100px){.hero{grid-template-columns:1fr}}
+
+h1{font-size:52px;line-height:1.02;margin:0 0 6px;text-transform:uppercase;letter-spacing:.02em}
+@media (max-width: 600px){h1{font-size:40px}}
+
+h2{margin:0;color:#a5f3fc;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.interp{margin:10px 0 0; color:rgba(255,255,255,.82); max-width:760px; font-size:14px; line-height:1.45}
+
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.meta-chip{background:rgba(255,255,255,.08);border:1px solid var(--stroke);padding:10px 12px;border-radius:14px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.18); font-size:13px; color:rgba(255,255,255,.86)
+}
+
+/* Right side panels */
+.side-panels{display:flex;flex-direction:column;gap:14px}
+.panel{background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+  border:1px solid var(--stroke); border-radius:22px; padding:14px 14px 12px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.22); backdrop-filter: blur(8px);
+}
+.panel.warn{border-left:4px solid rgba(239,68,68,.75)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel-kicker{font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.74)}
+.panel-big{font-size:44px;font-weight:900;letter-spacing:-.03em;margin-top:6px}
+.panel-big span{font-size:14px;color:rgba(255,255,255,.75)}
+.panel-sub{margin-top:6px;color:rgba(255,255,255,.86);font-size:13px}
+
+.legend-title{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.74)}
+.legend-row{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.lg{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08)}
+
+.rank{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.rank li{margin:0}
+.rank-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 10px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.06); color:rgba(255,255,255,.92);
+  cursor:pointer; transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.rank-link:hover{transform:translateY(-1px);border-color: rgba(56,189,248,.35); background:rgba(56,189,248,.10)}
+.rk-left{display:flex;align-items:center;gap:10px}
+.rk-emo{width:26px;display:inline-flex;justify-content:center}
+.rk-name{font-weight:800;font-size:13px}
+.rk-pct{font-weight:900}
+
+.alerts{list-style:none;padding-left:18px;margin:10px 0 0;color:rgba(255,255,255,.9)}
+
+/* Cards grid */
+.grid{max-width:1240px;margin:14px auto 60px;padding:0 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+  border:1px solid var(--stroke); border-radius:24px; padding:18px 18px 16px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.28);
+  cursor:pointer; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  position:relative; overflow:hidden; backdrop-filter: blur(8px);
+}
+.card:after{content:''; position:absolute; inset:-60px -40px auto auto; width:190px; height:190px; border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, rgba(96,165,250,.25), transparent 65%);
+  pointer-events:none;
+}
+.card:hover{transform: translateY(-4px) scale(1.01); box-shadow: 0 28px 60px rgba(0,0,0,.38); border-color: rgba(56,189,248,.35)}
+.card-top{display:flex;align-items:center;justify-content:space-between}
+.pct{font-size:44px;font-weight:900;letter-spacing:-.03em}
+.pct span{font-size:14px;color:rgba(255,255,255,.75)}
+.card-title{margin-top:10px;font-size:16px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.card-sub{margin-top:6px;font-size:13px;color:rgba(255,255,255,.78)}
+.spark{margin-top:12px}
+.spark-red{fill:#ef4444}
+.spark-yellow{fill:#f59e0b}
+.spark-green{fill:#22c55e}
+
+.sema{width:44px;height:44px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;
+  background:rgba(255,255,255,.08); border:1px solid var(--stroke)
+}
+.sema-red{box-shadow: 0 0 0 6px rgba(239,68,68,.10)}
+.sema-yellow{box-shadow: 0 0 0 6px rgba(245,158,11,.10)}
+.sema-green{box-shadow: 0 0 0 6px rgba(34,197,94,.10)}
+
+.section{display:none; padding:34px 26px 70px; max-width:1240px; margin:0 auto}
+.section-head{display:grid;grid-template-columns:1.2fr .9fr;gap:18px;align-items:start}
+@media (max-width: 980px){.section-head{grid-template-columns:1fr}}
+.crumb{font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.68)}
+.section h3{margin:10px 0 6px; font-size:46px; letter-spacing:-.02em}
+.sema-inline{display:inline-flex;align-items:center;justify-content:center;margin-left:10px;width:42px;height:42px;border-radius:16px;
+  border:1px solid var(--stroke); background:rgba(255,255,255,.06); font-size:20px}
+.updated{font-size:13px;color:rgba(255,255,255,.78)}
+
+.gauge{display:flex;gap:16px;align-items:center;justify-content:flex-end}
+@media (max-width: 980px){.gauge{justify-content:flex-start}}
+.mini{display:grid;gap:10px}
+.mini-kpi{background:rgba(255,255,255,.08); border:1px solid var(--stroke); border-radius:16px; padding:10px 12px; min-width:150px}
+.mini-n{display:block;font-size:20px;font-weight:900}
+.mini-l{display:block;font-size:12px;color:rgba(255,255,255,.75);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+
+.executive-note{margin-top:16px; background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+  border:1px solid var(--stroke); border-radius:22px; padding:16px 16px; display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+  box-shadow: 0 16px 36px rgba(0,0,0,.22);
+}
+.pill{padding:8px 12px; border-radius:999px; background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.25);
+  text-transform:uppercase; letter-spacing:.14em; font-size:12px; font-weight:900}
+.note{flex:1; min-width:240px; color:rgba(255,255,255,.84)}
+
+.btn{border:none; border-radius:16px; padding:12px 16px; cursor:pointer; font-weight:800; letter-spacing:.06em;}
+.btn.primary{background:linear-gradient(135deg,#1e40af,#38bdf8); color:white; box-shadow: 0 12px 26px rgba(56,189,248,.18)}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.ghost{background:rgba(255,255,255,.08); color:rgba(255,255,255,.92); border:1px solid var(--stroke)}
+.btn.ghost:hover{border-color: rgba(56,189,248,.35)}
+
+.detail{margin-top:18px}
+.detail-title{font-size:14px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.74); margin:0 0 10px 2px}
+.items{display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:14px}
+.item{background:rgba(255,255,255,.06); border:1px solid var(--stroke); border-radius:20px; padding:14px 14px 12px; backdrop-filter: blur(8px)}
+.item-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.item-title{font-weight:900; font-size:15px; line-height:1.25}
+.badge{font-size:11px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; padding:8px 10px; border-radius:999px; border:1px solid var(--stroke);
+  background:rgba(255,255,255,.08);
+}
+.badge.ok{border-color: rgba(34,197,94,.35); background:rgba(34,197,94,.10); color:#bbf7d0}
+.badge.bad{border-color: rgba(239,68,68,.35); background:rgba(239,68,68,.10); color:#fecaca}
+.item-meta{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+.lbl{display:block; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.7)}
+.val{display:block; margin-top:4px; font-size:14px; font-weight:800; color:white}
+
+.hidden{display:none}
+.nav{margin-top:26px; display:flex; gap:10px; flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class='bg-shape bg1'></div>
+<div class='bg-shape bg2'></div>
+
+<header id='home' class='home'>
+  <div class='hero'>
+    <div class='hero-left'>
+      <h1>GESTIÓN DE CALIDAD ZARCAM</h1>
+      <h2>RESULTADO DE CUMPLIMIENTO DE OIG 2026</h2>
+      
+      <div class='meta-row'>
+        <div class='meta-chip'>Última actualización: <strong>18/04/2026</strong></div>
+        <div class='meta-chip'>Versión: <strong>Ejecutiva</strong></div>
+      </div>
+    </div>
+    <div class='hero-right'>
+      
+<div class='side-panels'>
+  <div class='panel overall-panel'>
+    <div class='panel-head'>
+      <div class='panel-kicker'>Cumplimiento global</div>
+      <div class='sema sema-yellow'>🟡</div>
+    </div>
+    <div class='panel-big'>74<span>%</span></div>
+    <div class='panel-sub'>14/19 ítems cumplidos</div>
+  </div>
+
+  
+
+  </div>
+
+  
+
+    </div>
+  </div>
+</header>
+
+<main id='homeCards' class='grid'>
+    <div class='card' onclick="show('transversal')" role='button' aria-label='Ir a Transversal'>
+      <div class='card-top'>
+        <div class='sema sema-yellow'>🟡</div>
+        <div class='pct'>60<span>%</span></div>
+      </div>
+      <div class='card-title'>TRANSVERSAL</div>
+      <div class='card-sub'>3/5 cumplidos</div>
+      <div class='spark'>
+        <svg viewBox='0 0 120 12' preserveAspectRatio='none'>
+          <rect x='0' y='2' width='120' height='8' rx='4' fill='rgba(255,255,255,.18)'></rect>
+          <rect x='0' y='2' width='72.0' height='8' rx='4' class='spark-fill spark-yellow'></rect>
+        </svg>
+      </div>
+    </div>
+    
+    <div class='card' onclick="show('calidad')" role='button' aria-label='Ir a Calidad'>
+      <div class='card-top'>
+        <div class='sema sema-green'>🟢</div>
+        <div class='pct'>83<span>%</span></div>
+      </div>
+      <div class='card-title'>CALIDAD</div>
+      <div class='card-sub'>5/6 cumplidos</div>
+      <div class='spark'>
+        <svg viewBox='0 0 120 12' preserveAspectRatio='none'>
+          <rect x='0' y='2' width='120' height='8' rx='4' fill='rgba(255,255,255,.18)'></rect>
+          <rect x='0' y='2' width='99.6' height='8' rx='4' class='spark-fill spark-green'></rect>
+        </svg>
+      </div>
+    </div>
+    
+    <div class='card' onclick="show('seguridad-ocupacional')" role='button' aria-label='Ir a Seguridad Ocupacional'>
+      <div class='card-top'>
+        <div class='sema sema-green'>🟢</div>
+        <div class='pct'>100<span>%</span></div>
+      </div>
+      <div class='card-title'>SEGURIDAD OCUPACIONAL</div>
+      <div class='card-sub'>2/2 cumplidos</div>
+      <div class='spark'>
+        <svg viewBox='0 0 120 12' preserveAspectRatio='none'>
+          <rect x='0' y='2' width='120' height='8' rx='4' fill='rgba(255,255,255,.18)'></rect>
+          <rect x='0' y='2' width='120.0' height='8' rx='4' class='spark-fill spark-green'></rect>
+        </svg>
+      </div>
+    </div>
+    
+    <div class='card' onclick="show('seguridad-vial')" role='button' aria-label='Ir a Seguridad Vial'>
+      <div class='card-top'>
+        <div class='sema sema-yellow'>🟡</div>
+        <div class='pct'>75<span>%</span></div>
+      </div>
+      <div class='card-title'>SEGURIDAD VIAL</div>
+      <div class='card-sub'>3/4 cumplidos</div>
+      <div class='spark'>
+        <svg viewBox='0 0 120 12' preserveAspectRatio='none'>
+          <rect x='0' y='2' width='120' height='8' rx='4' fill='rgba(255,255,255,.18)'></rect>
+          <rect x='0' y='2' width='90.0' height='8' rx='4' class='spark-fill spark-yellow'></rect>
+        </svg>
+      </div>
+    </div>
+    
+    <div class='card' onclick="show('medio-ambiente')" role='button' aria-label='Ir a Medio Ambiente'>
+      <div class='card-top'>
+        <div class='sema sema-yellow'>🟡</div>
+        <div class='pct'>50<span>%</span></div>
+      </div>
+      <div class='card-title'>MEDIO AMBIENTE</div>
+      <div class='card-sub'>1/2 cumplidos</div>
+      <div class='spark'>
+        <svg viewBox='0 0 120 12' preserveAspectRatio='none'>
+          <rect x='0' y='2' width='120' height='8' rx='4' fill='rgba(255,255,255,.18)'></rect>
+          <rect x='0' y='2' width='60.0' height='8' rx='4' class='spark-fill spark-yellow'></rect>
+        </svg>
+      </div>
+    </div>
+    </main>
+
+    <section id='transversal' class='section'>
+      <div class='section-head'>
+        <div>
+          <div class='crumb'>GESTIÓN DE CALIDAD ZARCAM • OIG POR TEMA</div>
+          <h3>Transversal <span class='sema-inline sema-yellow'>🟡</span></h3>
+          <div class='updated'>Última actualización: 18/04/2026</div>
+        </div>
+        
+    <div class='gauge'>
+      <svg width='160' height='160' viewBox='0 0 160 160'>
+        <defs>
+          <linearGradient id='grad-transversal' x1='0' y1='0' x2='1' y2='1'>
+            <stop offset='0%' stop-color='#38bdf8'/>
+            <stop offset='55%' stop-color='#60a5fa'/>
+            <stop offset='100%' stop-color='#1e40af'/>
+          </linearGradient>
+        </defs>
+        <circle cx='80' cy='80' r='54' fill='none' stroke='rgba(255,255,255,.14)' stroke-width='14'/>
+        <circle cx='80' cy='80' r='54' fill='none' stroke='url(#grad-transversal)' stroke-width='14'
+          stroke-linecap='round' transform='rotate(-90 80 80)'
+          stroke-dasharray='203.58 339.29'/>
+        <text x='80' y='78' text-anchor='middle' font-size='34' font-weight='800' fill='white'>60%</text>
+        <text x='80' y='102' text-anchor='middle' font-size='12' fill='rgba(255,255,255,.8)'>Cumplimiento</text>
+      </svg>
+      <div class='mini'>
+        <div class='mini-kpi'><span class='mini-n'>3</span><span class='mini-l'>Cumplidos</span></div>
+        <div class='mini-kpi'><span class='mini-n'>2</span><span class='mini-l'>Pendientes</span></div>
+        <div class='mini-kpi'><span class='mini-n'>5</span><span class='mini-l'>Total</span></div>
+      </div>
+    </div>
+    
+      </div>
+
+      <div class='executive-note'>
+        <div class='pill'>Versión Ejecutiva</div>
+        <div class='note'>Vista rápida con KPI y semáforo. Podés abrir el detalle cuando lo necesites.</div>
+        <button class='btn primary' onclick="toggleDetail('transversal')">Ver / Ocultar detalle</button>
+      </div>
+
+      <div id='detail-transversal' class='detail hidden'>
+        <div class='detail-title'>Detalle de ítems</div>
+        <div class='items'>
+          
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Fortalecer la planificación, seguimiento y revisión de los OIG.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'>1</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>1</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Reducción de reincidencia de reclamos.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'><=4</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>3</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Reducción de reclamos de criticidad alta.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'><=4</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>3</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Alinear los planes de capacitación a la capacidad operativa real de los sectores.</div>
+            <span class='badge bad'>NO CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'>>=0,8</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>0.75</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Reducir la dependencia de personas clave mediante la formalización de roles críticos y backups.</div>
+            <span class='badge bad'>NO CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'>1</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>0.3</span></div>
+          </div>
+        </div>
+        
+        </div>
+      </div>
+
+      <div class='nav'><button class='btn ghost' onclick="back()">Inicio</button><button class='btn ghost' onclick="show('calidad')">Calidad</button><button class='btn ghost' onclick="show('seguridad-ocupacional')">Seguridad Ocupacional</button><button class='btn ghost' onclick="show('seguridad-vial')">Seguridad Vial</button><button class='btn ghost' onclick="show('medio-ambiente')">Medio Ambiente</button></div>
+    </section>
+    
+    <section id='calidad' class='section'>
+      <div class='section-head'>
+        <div>
+          <div class='crumb'>GESTIÓN DE CALIDAD ZARCAM • OIG POR TEMA</div>
+          <h3>Calidad <span class='sema-inline sema-green'>🟢</span></h3>
+          <div class='updated'>Última actualización: 18/04/2026</div>
+        </div>
+        
+    <div class='gauge'>
+      <svg width='160' height='160' viewBox='0 0 160 160'>
+        <defs>
+          <linearGradient id='grad-calidad' x1='0' y1='0' x2='1' y2='1'>
+            <stop offset='0%' stop-color='#38bdf8'/>
+            <stop offset='55%' stop-color='#60a5fa'/>
+            <stop offset='100%' stop-color='#1e40af'/>
+          </linearGradient>
+        </defs>
+        <circle cx='80' cy='80' r='54' fill='none' stroke='rgba(255,255,255,.14)' stroke-width='14'/>
+        <circle cx='80' cy='80' r='54' fill='none' stroke='url(#grad-calidad)' stroke-width='14'
+          stroke-linecap='round' transform='rotate(-90 80 80)'
+          stroke-dasharray='281.61 339.29'/>
+        <text x='80' y='78' text-anchor='middle' font-size='34' font-weight='800' fill='white'>83%</text>
+        <text x='80' y='102' text-anchor='middle' font-size='12' fill='rgba(255,255,255,.8)'>Cumplimiento</text>
+      </svg>
+      <div class='mini'>
+        <div class='mini-kpi'><span class='mini-n'>5</span><span class='mini-l'>Cumplidos</span></div>
+        <div class='mini-kpi'><span class='mini-n'>1</span><span class='mini-l'>Pendientes</span></div>
+        <div class='mini-kpi'><span class='mini-n'>6</span><span class='mini-l'>Total</span></div>
+      </div>
+    </div>
+    
+      </div>
+
+      <div class='executive-note'>
+        <div class='pill'>Versión Ejecutiva</div>
+        <div class='note'>Vista rápida con KPI y semáforo. Podés abrir el detalle cuando lo necesites.</div>
+        <button class='btn primary' onclick="toggleDetail('calidad')">Ver / Ocultar detalle</button>
+      </div>
+
+      <div id='detail-calidad' class='detail hidden'>
+        <div class='detail-title'>Detalle de ítems</div>
+        <div class='items'>
+          
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Mantener certificaciones ISO 9001, ISO 39001, CASAFE y PCRMA (según corresponda al año en curso).</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'>1</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>1</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Mantener altos índices de satisfacción del cliente LOGÍSTICA.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'>>=0,87</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>0.95</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Mantener altos índices de satisfacción del cliente COMB. MAYORISTA.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'>>=0,9</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>0.92</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Disminuir el coeficiente de reclamos de clientes Depósito.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'><=0,34</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>0.33</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Disminuir el coeficiente de reclamos de clientes Transporte.</div>
+            <span class='badge bad'>NO CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'><=0,62</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>0.63</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Altos estándares de cumplimiento polinómoca nivel servicio Amcor.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'>>=0,9</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>0.95</span></div>
+          </div>
+        </div>
+        
+        </div>
+      </div>
+
+      <div class='nav'><button class='btn ghost' onclick="back()">Inicio</button><button class='btn ghost' onclick="show('transversal')">Transversal</button><button class='btn ghost' onclick="show('seguridad-ocupacional')">Seguridad Ocupacional</button><button class='btn ghost' onclick="show('seguridad-vial')">Seguridad Vial</button><button class='btn ghost' onclick="show('medio-ambiente')">Medio Ambiente</button></div>
+    </section>
+    
+    <section id='seguridad-ocupacional' class='section'>
+      <div class='section-head'>
+        <div>
+          <div class='crumb'>GESTIÓN DE CALIDAD ZARCAM • OIG POR TEMA</div>
+          <h3>Seguridad Ocupacional <span class='sema-inline sema-green'>🟢</span></h3>
+          <div class='updated'>Última actualización: 18/04/2026</div>
+        </div>
+        
+    <div class='gauge'>
+      <svg width='160' height='160' viewBox='0 0 160 160'>
+        <defs>
+          <linearGradient id='grad-seguridad-ocupacional' x1='0' y1='0' x2='1' y2='1'>
+            <stop offset='0%' stop-color='#38bdf8'/>
+            <stop offset='55%' stop-color='#60a5fa'/>
+            <stop offset='100%' stop-color='#1e40af'/>
+          </linearGradient>
+        </defs>
+        <circle cx='80' cy='80' r='54' fill='none' stroke='rgba(255,255,255,.14)' stroke-width='14'/>
+        <circle cx='80' cy='80' r='54' fill='none' stroke='url(#grad-seguridad-ocupacional)' stroke-width='14'
+          stroke-linecap='round' transform='rotate(-90 80 80)'
+          stroke-dasharray='339.29 339.29'/>
+        <text x='80' y='78' text-anchor='middle' font-size='34' font-weight='800' fill='white'>100%</text>
+        <text x='80' y='102' text-anchor='middle' font-size='12' fill='rgba(255,255,255,.8)'>Cumplimiento</text>
+      </svg>
+      <div class='mini'>
+        <div class='mini-kpi'><span class='mini-n'>2</span><span class='mini-l'>Cumplidos</span></div>
+        <div class='mini-kpi'><span class='mini-n'>0</span><span class='mini-l'>Pendientes</span></div>
+        <div class='mini-kpi'><span class='mini-n'>2</span><span class='mini-l'>Total</span></div>
+      </div>
+    </div>
+    
+      </div>
+
+      <div class='executive-note'>
+        <div class='pill'>Versión Ejecutiva</div>
+        <div class='note'>Vista rápida con KPI y semáforo. Podés abrir el detalle cuando lo necesites.</div>
+        <button class='btn primary' onclick="toggleDetail('seguridad-ocupacional')">Ver / Ocultar detalle</button>
+      </div>
+
+      <div id='detail-seguridad-ocupacional' class='detail hidden'>
+        <div class='detail-title'>Detalle de ítems</div>
+        <div class='items'>
+          
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Cumplir con la cantidad de simulacros de evacuación en sitios.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'>5</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>5</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Reducir el índice de incidentes de seguridad ocupacional en servicio de depósitos.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'><=0,66</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>0.64</span></div>
+          </div>
+        </div>
+        
+        </div>
+      </div>
+
+      <div class='nav'><button class='btn ghost' onclick="back()">Inicio</button><button class='btn ghost' onclick="show('transversal')">Transversal</button><button class='btn ghost' onclick="show('calidad')">Calidad</button><button class='btn ghost' onclick="show('seguridad-vial')">Seguridad Vial</button><button class='btn ghost' onclick="show('medio-ambiente')">Medio Ambiente</button></div>
+    </section>
+    
+    <section id='seguridad-vial' class='section'>
+      <div class='section-head'>
+        <div>
+          <div class='crumb'>GESTIÓN DE CALIDAD ZARCAM • OIG POR TEMA</div>
+          <h3>Seguridad Vial <span class='sema-inline sema-yellow'>🟡</span></h3>
+          <div class='updated'>Última actualización: 18/04/2026</div>
+        </div>
+        
+    <div class='gauge'>
+      <svg width='160' height='160' viewBox='0 0 160 160'>
+        <defs>
+          <linearGradient id='grad-seguridad-vial' x1='0' y1='0' x2='1' y2='1'>
+            <stop offset='0%' stop-color='#38bdf8'/>
+            <stop offset='55%' stop-color='#60a5fa'/>
+            <stop offset='100%' stop-color='#1e40af'/>
+          </linearGradient>
+        </defs>
+        <circle cx='80' cy='80' r='54' fill='none' stroke='rgba(255,255,255,.14)' stroke-width='14'/>
+        <circle cx='80' cy='80' r='54' fill='none' stroke='url(#grad-seguridad-vial)' stroke-width='14'
+          stroke-linecap='round' transform='rotate(-90 80 80)'
+          stroke-dasharray='254.47 339.29'/>
+        <text x='80' y='78' text-anchor='middle' font-size='34' font-weight='800' fill='white'>75%</text>
+        <text x='80' y='102' text-anchor='middle' font-size='12' fill='rgba(255,255,255,.8)'>Cumplimiento</text>
+      </svg>
+      <div class='mini'>
+        <div class='mini-kpi'><span class='mini-n'>3</span><span class='mini-l'>Cumplidos</span></div>
+        <div class='mini-kpi'><span class='mini-n'>1</span><span class='mini-l'>Pendientes</span></div>
+        <div class='mini-kpi'><span class='mini-n'>4</span><span class='mini-l'>Total</span></div>
+      </div>
+    </div>
+    
+      </div>
+
+      <div class='executive-note'>
+        <div class='pill'>Versión Ejecutiva</div>
+        <div class='note'>Vista rápida con KPI y semáforo. Podés abrir el detalle cuando lo necesites.</div>
+        <button class='btn primary' onclick="toggleDetail('seguridad-vial')">Ver / Ocultar detalle</button>
+      </div>
+
+      <div id='detail-seguridad-vial' class='detail hidden'>
+        <div class='detail-title'>Detalle de ítems</div>
+        <div class='items'>
+          
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Mantener o reducir el indicador de incidentes viales de flota propia por acción insegura del chofer.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'><=0,64</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>0.58</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Cumplir con el plan de simulacros.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'>>=1</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>1</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Mantener o mejorar el indicador de uso de celular al conducir.</div>
+            <span class='badge bad'>NO CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'>>=91,17</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>90</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Cumplir con control diario de vehículo de carga.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'>>=0,98</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>0.98</span></div>
+          </div>
+        </div>
+        
+        </div>
+      </div>
+
+      <div class='nav'><button class='btn ghost' onclick="back()">Inicio</button><button class='btn ghost' onclick="show('transversal')">Transversal</button><button class='btn ghost' onclick="show('calidad')">Calidad</button><button class='btn ghost' onclick="show('seguridad-ocupacional')">Seguridad Ocupacional</button><button class='btn ghost' onclick="show('medio-ambiente')">Medio Ambiente</button></div>
+    </section>
+    
+    <section id='medio-ambiente' class='section'>
+      <div class='section-head'>
+        <div>
+          <div class='crumb'>GESTIÓN DE CALIDAD ZARCAM • OIG POR TEMA</div>
+          <h3>Medio Ambiente <span class='sema-inline sema-yellow'>🟡</span></h3>
+          <div class='updated'>Última actualización: 18/04/2026</div>
+        </div>
+        
+    <div class='gauge'>
+      <svg width='160' height='160' viewBox='0 0 160 160'>
+        <defs>
+          <linearGradient id='grad-medio-ambiente' x1='0' y1='0' x2='1' y2='1'>
+            <stop offset='0%' stop-color='#38bdf8'/>
+            <stop offset='55%' stop-color='#60a5fa'/>
+            <stop offset='100%' stop-color='#1e40af'/>
+          </linearGradient>
+        </defs>
+        <circle cx='80' cy='80' r='54' fill='none' stroke='rgba(255,255,255,.14)' stroke-width='14'/>
+        <circle cx='80' cy='80' r='54' fill='none' stroke='url(#grad-medio-ambiente)' stroke-width='14'
+          stroke-linecap='round' transform='rotate(-90 80 80)'
+          stroke-dasharray='169.65 339.29'/>
+        <text x='80' y='78' text-anchor='middle' font-size='34' font-weight='800' fill='white'>50%</text>
+        <text x='80' y='102' text-anchor='middle' font-size='12' fill='rgba(255,255,255,.8)'>Cumplimiento</text>
+      </svg>
+      <div class='mini'>
+        <div class='mini-kpi'><span class='mini-n'>1</span><span class='mini-l'>Cumplidos</span></div>
+        <div class='mini-kpi'><span class='mini-n'>1</span><span class='mini-l'>Pendientes</span></div>
+        <div class='mini-kpi'><span class='mini-n'>2</span><span class='mini-l'>Total</span></div>
+      </div>
+    </div>
+    
+      </div>
+
+      <div class='executive-note'>
+        <div class='pill'>Versión Ejecutiva</div>
+        <div class='note'>Vista rápida con KPI y semáforo. Podés abrir el detalle cuando lo necesites.</div>
+        <button class='btn primary' onclick="toggleDetail('medio-ambiente')">Ver / Ocultar detalle</button>
+      </div>
+
+      <div id='detail-medio-ambiente' class='detail hidden'>
+        <div class='detail-title'>Detalle de ítems</div>
+        <div class='items'>
+          
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Mantener o mejorar indicador de intensidad de emisiones para transporte.</div>
+            <span class='badge ok'>CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'><=0,521</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>0.5</span></div>
+          </div>
+        </div>
+        
+        <div class='item'>
+          <div class='item-head'>
+            <div class='item-title'>Mantener o mejorar indicador de intensidad de emisiones para almacenamiento.</div>
+            <span class='badge bad'>NO CUMPLIDO</span>
+          </div>
+          <div class='item-meta'>
+            <div><span class='lbl'>Meta</span><span class='val'><=0,37</span></div>
+            <div><span class='lbl'>Valor</span><span class='val'>0.45</span></div>
+          </div>
+        </div>
+        
+        </div>
+      </div>
+
+      <div class='nav'><button class='btn ghost' onclick="back()">Inicio</button><button class='btn ghost' onclick="show('transversal')">Transversal</button><button class='btn ghost' onclick="show('calidad')">Calidad</button><button class='btn ghost' onclick="show('seguridad-ocupacional')">Seguridad Ocupacional</button><button class='btn ghost' onclick="show('seguridad-vial')">Seguridad Vial</button></div>
+    </section>
+    
+<script>
+function show(id){
+  document.getElementById('home').style.display='none';
+  document.getElementById('homeCards').style.display='none';
+  document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+  var el=document.getElementById(id);
+  if(el){ el.style.display='block'; window.scrollTo({top:0,behavior:'smooth'}); }
+}
+function back(){
+  document.getElementById('home').style.display='block';
+  document.getElementById('homeCards').style.display='grid';
+  document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleDetail(pid){
+  var el=document.getElementById('detail-'+pid);
+  if(!el) return;
+  el.classList.toggle('hidden');
+}
+</script>
+</body>
+</html>
